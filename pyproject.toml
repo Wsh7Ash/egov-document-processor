@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egov-document-processor"
+version = "0.1.0"
+description = "Arabic OCR, digital signatures, and automated form processing for e-government"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Wsh7Ash"}]
+keywords = ["egov", "ocr", "arabic", "digital-signature", "forms", "mena"]
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "streamlit>=1.28.0",
+    "pillow>=10.0.0",
+    "pdf2image>=1.16.0",
+    "pydantic>=2.0.0",
+    "requests>=2.31.0",
+    "pycryptodome>=3.19.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0", "black>=23.7.0", "isort>=5.12.0"]
+ocr = ["pytesseract>=0.3.10", "easyocr>=1.7.0"]
+
+[project.scripts]
+egov-processor-api = "egov_processor.api:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
